@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Evidence Atlas · GraphRAG</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="mark" src="/logo.png" alt="Graph logo"> Evidence Atlas</div>
+  <span class="product">GraphRAG workspace</span>
+  <a href="/docs">API docs ↗</a>
+  <span id="status" role="status">Connecting</span>
+</header>
+<main>
+  <section class="heading"><span id="stats"></span></section>
+  <form id="query">
+    <label for="question">Ask your corpus</label>
+    <div class="controls">
+      <input id="question" required maxlength="1500" value="What is the difference between strong consistency and eventual consistency in distributed databases?">
+      <select id="mode" aria-label="Retrieval mode">
+        <option value="full">Hybrid + rerank</option>
+        <option value="hybrid">Hybrid fusion</option>
+        <option value="dense">Vector only</option>
+      </select>
+      <button id="submit" disabled>Run query →</button>
+    </div>
+  </form>
+  <div id="notice" role="alert"></div>
+  <div class="workspace">
+    <section class="panel map">
+      <div class="panelhead"><h2>Entity network</h2><span id="networkLabel">Neo4j</span></div>
+      <div class="mapcanvas">
+        <svg id="network" viewBox="0 0 760 425" aria-label="Interactive entity network"></svg>
+        <div class="zoomcontrols">
+          <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button id="zoom-fit" aria-label="Fit graph" title="Fit graph">Fit</button>
+        </div>
+      </div>
+      <div class="mapfoot">
+        <span>● Entity　 <b>●</b> Selected　 <i>━</i> Retrieved path</span>
+        <button id="reset">Reset selection</button>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="panelhead"><h2>Evidence inspector</h2></div>
+      <div id="inspector" class="inside"></div>
+    </aside>
+  </div>
+  <section class="panel worklog">
+    <nav aria-label="Workspace views">
+      <button data-tab="index" class="active">Indexing trace</button>
+      <button data-tab="run">Retrieval trace</button>
+      <button data-tab="answer">Answer &amp; sources</button>
+      <button data-tab="reports">Evaluation</button>
+    </nav>
+    <div id="timeline"></div>
+  </section>
+</main>
+</body>
+</html>

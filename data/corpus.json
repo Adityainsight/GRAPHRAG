@@ -1,0 +1,787 @@
+[
+  {
+    "id": "SD-00001",
+    "source": "PostgreSQL Database Architecture",
+    "text": "PostgreSQL is a relational database management system used to store structured application data. It organizes information into tables consisting of rows and columns and supports ACID transactions to maintain data consistency. In a high-throughput backend architecture, PostgreSQL commonly serves as the primary persistent storage layer. Applications communicate with PostgreSQL through database drivers or connection pools. Read replicas can be configured to distribute read traffic and reduce the workload on the primary database.",
+    "triples": [
+      [
+        "PostgreSQL",
+        "IS_A",
+        "Relational Database"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "ACID Transactions"
+      ],
+      [
+        "PostgreSQL",
+        "PROVIDES",
+        "Persistent Storage"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "Read Replication"
+      ],
+      [
+        "Application Server",
+        "CONNECTS_TO",
+        "PostgreSQL"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "relational_database"
+    }
+  },
+  {
+    "id": "SD-00002",
+    "source": "Redis Caching Architecture",
+    "text": "Redis is an in-memory data store frequently used as a caching layer in distributed backend systems. It stores frequently accessed information in memory to reduce repeated database queries and improve application response times. Redis supports key-value data structures, expiration policies, and eviction mechanisms. In a cache-aside architecture, the application first checks Redis for the requested data. If the data is unavailable, the application retrieves it from the primary database and stores the result in Redis for subsequent requests.",
+    "triples": [
+      [
+        "Redis",
+        "IS_A",
+        "In-Memory Data Store"
+      ],
+      [
+        "Redis",
+        "PROVIDES",
+        "Caching"
+      ],
+      [
+        "Redis",
+        "SUPPORTS",
+        "Key-Value Storage"
+      ],
+      [
+        "Redis",
+        "SUPPORTS",
+        "TTL Expiration"
+      ],
+      [
+        "Cache-Aside Pattern",
+        "USES",
+        "Redis"
+      ],
+      [
+        "Redis",
+        "REDUCES_LOAD_ON",
+        "PostgreSQL"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "caching"
+    }
+  },
+  {
+    "id": "SD-00003",
+    "source": "Database Sharding Architecture",
+    "text": "Database sharding is a horizontal partitioning technique in which a large database is divided into smaller independent databases called shards. Each shard stores a subset of the overall dataset, allowing read and write operations to be distributed across multiple database servers. Sharding is commonly implemented using a shard key such as user_id, customer_id, or region. A suitable shard key helps distribute traffic evenly and reduces the possibility of individual database nodes becoming performance bottlenecks. Applications must implement routing logic to identify the correct shard for each query.",
+    "triples": [
+      [
+        "Database Sharding",
+        "IS_A",
+        "Horizontal Partitioning"
+      ],
+      [
+        "Database Sharding",
+        "DISTRIBUTES_DATA_ACROSS",
+        "Database Shards"
+      ],
+      [
+        "Database Shard",
+        "STORES",
+        "Subset of Dataset"
+      ],
+      [
+        "Shard Key",
+        "DETERMINES",
+        "Data Distribution"
+      ],
+      [
+        "Application Router",
+        "ROUTES_QUERIES_TO",
+        "Database Shards"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "database_scaling"
+    }
+  },
+  {
+    "id": "SD-00004",
+    "source": "Database Replication Strategy",
+    "text": "Database replication involves maintaining copies of the same dataset across multiple database servers. In a primary-replica architecture, the primary database handles write operations and propagates changes to one or more replica databases. Read replicas can serve read-heavy application traffic, improving scalability and reducing pressure on the primary database. Replication may be synchronous or asynchronous depending on consistency and latency requirements. Asynchronous replication can introduce replication lag, meaning a replica may temporarily return older data than the primary database.",
+    "triples": [
+      [
+        "Database Replication",
+        "MAINTAINS",
+        "Multiple Database Copies"
+      ],
+      [
+        "Primary Database",
+        "HANDLES",
+        "Write Operations"
+      ],
+      [
+        "Primary Database",
+        "REPLICATES_DATA_TO",
+        "Read Replica"
+      ],
+      [
+        "Read Replica",
+        "SERVES",
+        "Read Queries"
+      ],
+      [
+        "Asynchronous Replication",
+        "CAN_CAUSE",
+        "Replication Lag"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "replication"
+    }
+  },
+  {
+    "id": "SD-00005",
+    "source": "Database Connection Pooling",
+    "text": "Database connection pooling is a resource-management technique that maintains a reusable collection of established database connections. Instead of creating a new connection for every incoming application request, backend services borrow an available connection from the pool and return it after completing the database operation. This reduces connection establishment overhead and prevents database servers from being overwhelmed by excessive concurrent connections. PgBouncer is commonly used as a lightweight connection pooler for PostgreSQL deployments, especially when multiple application instances communicate with the same database.",
+    "triples": [
+      [
+        "Connection Pooling",
+        "REDUCES",
+        "Connection Establishment Overhead"
+      ],
+      [
+        "Connection Pool",
+        "MAINTAINS",
+        "Reusable Database Connections"
+      ],
+      [
+        "Backend Service",
+        "BORROWS_CONNECTION_FROM",
+        "Connection Pool"
+      ],
+      [
+        "PgBouncer",
+        "PROVIDES",
+        "PostgreSQL Connection Pooling"
+      ],
+      [
+        "PgBouncer",
+        "CONNECTS_TO",
+        "PostgreSQL"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "connection_management"
+    }
+  },
+  {
+    "id": "SD-00006",
+    "source": "Database Indexing Strategy",
+    "text": "Database indexing is a technique used to improve query performance by creating additional data structures that allow the database engine to locate records without scanning every row in a table. PostgreSQL supports several index types, including B-tree, Hash, GIN, and GiST. B-tree indexes are commonly used for equality and range-based searches on indexed columns. Indexes can significantly reduce query execution time, but they require additional storage and introduce overhead during insert, update, and delete operations. Index selection should therefore be based on actual query patterns and execution plans.",
+    "triples": [
+      [
+        "Database Indexing",
+        "IMPROVES",
+        "Query Performance"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "B-Tree Index"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "GIN Index"
+      ],
+      [
+        "B-Tree Index",
+        "ACCELERATES",
+        "Equality and Range Queries"
+      ],
+      [
+        "Database Index",
+        "REQUIRES",
+        "Additional Storage"
+      ],
+      [
+        "Database Index",
+        "INTRODUCES_OVERHEAD_IN",
+        "Write Operations"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "query_optimization"
+    }
+  },
+  {
+    "id": "SD-00007",
+    "source": "Database Partitioning Strategy",
+    "text": "Database partitioning divides a large logical table into smaller physical sections while allowing applications to interact with them as a single logical table. PostgreSQL supports range, list, and hash partitioning. Range partitioning can organize records according to timestamps, making it useful for time-series data and transaction histories. Partition pruning allows PostgreSQL to eliminate irrelevant partitions during query execution, reducing the amount of data scanned. Partitioning can improve query performance and data maintenance for very large tables when the partition strategy matches application access patterns.",
+    "triples": [
+      [
+        "Database Partitioning",
+        "DIVIDES",
+        "Large Database Tables"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "Range Partitioning"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "List Partitioning"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "Hash Partitioning"
+      ],
+      [
+        "Partition Pruning",
+        "REDUCES",
+        "Data Scanning"
+      ],
+      [
+        "Range Partitioning",
+        "CAN_USE",
+        "Timestamp"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "data_partitioning"
+    }
+  },
+  {
+    "id": "SD-00008",
+    "source": "MongoDB Document Database",
+    "text": "MongoDB is a NoSQL document-oriented database that stores information in flexible BSON documents organized into collections. Unlike traditional relational databases, MongoDB does not require every document in a collection to follow an identical fixed schema. This makes it suitable for applications that manage semi-structured information or frequently evolving data models. MongoDB supports indexing, aggregation pipelines, replica sets, and sharding. In distributed deployments, replica sets provide redundancy and automatic failover, while sharding distributes collections across multiple database nodes.",
+    "triples": [
+      [
+        "MongoDB",
+        "IS_A",
+        "Document Database"
+      ],
+      [
+        "MongoDB",
+        "STORES_DATA_IN",
+        "BSON Documents"
+      ],
+      [
+        "BSON Documents",
+        "ORGANIZED_INTO",
+        "Collections"
+      ],
+      [
+        "MongoDB",
+        "SUPPORTS",
+        "Replica Sets"
+      ],
+      [
+        "MongoDB",
+        "SUPPORTS",
+        "Sharding"
+      ],
+      [
+        "Replica Set",
+        "PROVIDES",
+        "Database Redundancy"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "nosql_database"
+    }
+  },
+  {
+    "id": "SD-00009",
+    "source": "Load Balancer Architecture",
+    "text": "A load balancer distributes incoming application requests across multiple backend server instances to improve availability, scalability, and resource utilization. In a horizontally scaled system, multiple application instances operate simultaneously behind a load balancer. The load balancer can use algorithms such as round robin, least connections, or weighted routing to distribute traffic. Health checks are used to detect unavailable instances and prevent new requests from being routed to unhealthy servers. AWS Application Load Balancer is commonly used to distribute HTTP and HTTPS traffic across backend services.",
+    "triples": [
+      [
+        "Load Balancer",
+        "DISTRIBUTES",
+        "Incoming Requests"
+      ],
+      [
+        "Load Balancer",
+        "ROUTES_TRAFFIC_TO",
+        "Backend Instances"
+      ],
+      [
+        "Load Balancer",
+        "USES",
+        "Health Checks"
+      ],
+      [
+        "Round Robin",
+        "IS_A",
+        "Load Balancing Algorithm"
+      ],
+      [
+        "AWS Application Load Balancer",
+        "PROVIDES",
+        "HTTP Traffic Distribution"
+      ],
+      [
+        "Load Balancer",
+        "IMPROVES",
+        "High Availability"
+      ]
+    ],
+    "metadata": {
+      "type": "system_design",
+      "category": "traffic_management"
+    }
+  },
+  {
+    "id": "SD-00010",
+    "source": "Message Queue Architecture",
+    "text": "A message queue enables asynchronous communication between independent services by temporarily storing messages until a consumer processes them. Instead of waiting for a downstream operation to finish, a producer publishes a message to the queue and continues its execution. Consumer services process messages independently, allowing workloads to be distributed and retried when necessary. Amazon SQS is a managed message queuing service that supports standard and FIFO queues. Message queues are useful for background processing, notification delivery, order processing, and decoupling microservices.",
+    "triples": [
+      [
+        "Message Queue",
+        "ENABLES",
+        "Asynchronous Communication"
+      ],
+      [
+        "Producer Service",
+        "PUBLISHES_MESSAGES_TO",
+        "Message Queue"
+      ],
+      [
+        "Consumer Service",
+        "PROCESSES_MESSAGES_FROM",
+        "Message Queue"
+      ],
+      [
+        "Amazon SQS",
+        "IS_A",
+        "Managed Message Queue"
+      ],
+      [
+        "Amazon SQS",
+        "SUPPORTS",
+        "FIFO Queues"
+      ],
+      [
+        "Message Queue",
+        "DECOUPLES",
+        "Microservices"
+      ]
+    ],
+    "metadata": {
+      "type": "system_design",
+      "category": "messaging_architecture"
+    }
+  },
+  {
+    "id": "SD-00011",
+    "source": "API Gateway Architecture",
+    "text": "An API Gateway acts as a centralized entry point for client requests in a microservices architecture. It receives incoming API calls and routes them to the appropriate backend service. API gateways can implement authentication, authorization, request validation, rate limiting, logging, and response transformation. By centralizing common cross-cutting concerns, they reduce the need for every microservice to independently implement these capabilities. However, the gateway must be designed for high availability because it sits on the critical path between clients and backend services.",
+    "triples": [
+      [
+        "API Gateway",
+        "ACTS_AS",
+        "Centralized Entry Point"
+      ],
+      [
+        "API Gateway",
+        "ROUTES_REQUESTS_TO",
+        "Microservices"
+      ],
+      [
+        "API Gateway",
+        "HANDLES",
+        "Authentication"
+      ],
+      [
+        "API Gateway",
+        "HANDLES",
+        "Rate Limiting"
+      ],
+      [
+        "API Gateway",
+        "PROVIDES",
+        "Request Validation"
+      ],
+      [
+        "API Gateway",
+        "REQUIRES",
+        "High Availability"
+      ]
+    ],
+    "metadata": {
+      "type": "system_design",
+      "category": "api_management"
+    }
+  },
+  {
+    "id": "SD-00012",
+    "source": "Content Delivery Network Architecture",
+    "text": "A Content Delivery Network is a geographically distributed network of edge servers that cache and deliver content closer to end users. It reduces latency by serving frequently requested static assets from locations nearer to clients instead of requiring every request to reach the origin server. CDNs commonly cache images, JavaScript files, CSS stylesheets, videos, and other static resources. Cache expiration policies and invalidation mechanisms determine how long cached content remains available. CloudFront is an AWS CDN service that integrates with origins such as Amazon S3 and application load balancers.",
+    "triples": [
+      [
+        "CDN",
+        "IS_A",
+        "Distributed Edge Network"
+      ],
+      [
+        "CDN",
+        "CACHES",
+        "Static Content"
+      ],
+      [
+        "CDN",
+        "REDUCES",
+        "Network Latency"
+      ],
+      [
+        "CloudFront",
+        "IS_A",
+        "Content Delivery Network"
+      ],
+      [
+        "CloudFront",
+        "INTEGRATES_WITH",
+        "Amazon S3"
+      ],
+      [
+        "CDN",
+        "SERVES_CONTENT_FROM",
+        "Edge Servers"
+      ]
+    ],
+    "metadata": {
+      "type": "system_design",
+      "category": "content_delivery"
+    }
+  },
+  {
+    "id": "SD-00013",
+    "source": "Distributed Database Consistency",
+    "text": "Consistency in distributed databases describes how and when updates become visible across multiple nodes. Strong consistency ensures that reads reflect the latest successfully completed write according to the system's consistency model. Eventual consistency allows replicas to temporarily contain different values but guarantees that they converge when no new updates occur and replication succeeds. Distributed applications choose consistency guarantees based on business requirements, latency constraints, and availability objectives. For example, financial transaction systems generally require stronger consistency guarantees than social media counters or activity feeds.",
+    "triples": [
+      [
+        "Distributed Database",
+        "REQUIRES",
+        "Consistency Model"
+      ],
+      [
+        "Strong Consistency",
+        "ENSURES",
+        "Latest Committed Data Visibility"
+      ],
+      [
+        "Eventual Consistency",
+        "ALLOWS",
+        "Temporary Replica Differences"
+      ],
+      [
+        "Eventual Consistency",
+        "EVENTUALLY_PROVIDES",
+        "Replica Convergence"
+      ],
+      [
+        "Consistency Model",
+        "INFLUENCES",
+        "System Design Decisions"
+      ]
+    ],
+    "metadata": {
+      "type": "distributed_systems",
+      "category": "data_consistency"
+    }
+  },
+  {
+    "id": "SD-00014",
+    "source": "Database Failover and Recovery",
+    "text": "Database failover is the process of switching database operations from an unavailable primary node to a healthy standby or replica node. It is an important component of fault-tolerant database infrastructure. In PostgreSQL high-availability deployments, replication can maintain standby servers that are eligible for promotion when the primary fails. Failover orchestration systems monitor database health and coordinate promotion and application reconnection. Recovery planning also includes regular backups, point-in-time recovery, and verification of data integrity. Recovery Point Objective defines the acceptable amount of data loss, while Recovery Time Objective defines the acceptable recovery duration.",
+    "triples": [
+      [
+        "Database Failover",
+        "PROVIDES",
+        "High Availability"
+      ],
+      [
+        "Primary Database",
+        "CAN_FAILOVER_TO",
+        "Standby Database"
+      ],
+      [
+        "Standby Database",
+        "CAN_BE_PROMOTED_TO",
+        "Primary Database"
+      ],
+      [
+        "Database Backup",
+        "SUPPORTS",
+        "Disaster Recovery"
+      ],
+      [
+        "Recovery Point Objective",
+        "DEFINES",
+        "Acceptable Data Loss"
+      ],
+      [
+        "Recovery Time Objective",
+        "DEFINES",
+        "Acceptable Recovery Duration"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "fault_tolerance"
+    }
+  },
+  {
+    "id": "SD-00015",
+    "source": "Database ACID Transaction Management",
+    "text": "ACID is a set of four properties that define reliable database transaction processing. Atomicity ensures that a transaction either completes entirely or has no effect. Consistency ensures that transactions preserve database constraints and valid states. Isolation controls how concurrent transactions interact with one another, while durability ensures that committed changes survive system failures. PostgreSQL implements transaction management through its concurrency control mechanisms and write-ahead logging. These guarantees are particularly important in banking, payment processing, inventory management, and other applications where incorrect or partial updates can cause serious data integrity problems.",
+    "triples": [
+      [
+        "ACID",
+        "CONSISTS_OF",
+        "Atomicity"
+      ],
+      [
+        "ACID",
+        "CONSISTS_OF",
+        "Consistency"
+      ],
+      [
+        "ACID",
+        "CONSISTS_OF",
+        "Isolation"
+      ],
+      [
+        "ACID",
+        "CONSISTS_OF",
+        "Durability"
+      ],
+      [
+        "PostgreSQL",
+        "SUPPORTS",
+        "ACID Transactions"
+      ],
+      [
+        "Write-Ahead Logging",
+        "SUPPORTS",
+        "Durability"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "transaction_management"
+    }
+  },
+  {
+    "id": "SD-00016",
+    "source": "Write-Ahead Logging Architecture",
+    "text": "Write-Ahead Logging is a database recovery mechanism in which changes are recorded in a sequential log before the corresponding modified data pages are written to their final storage locations. This allows a database to reconstruct committed transactions after an unexpected shutdown. PostgreSQL uses WAL for crash recovery, replication, and point-in-time recovery. WAL records are also transmitted to standby servers in streaming replication configurations. Proper WAL configuration and storage monitoring are important for maintaining reliable database operations and preventing storage exhaustion.",
+    "triples": [
+      [
+        "Write-Ahead Logging",
+        "RECORDS",
+        "Database Changes"
+      ],
+      [
+        "PostgreSQL",
+        "USES",
+        "Write-Ahead Logging"
+      ],
+      [
+        "WAL",
+        "SUPPORTS",
+        "Crash Recovery"
+      ],
+      [
+        "WAL",
+        "SUPPORTS",
+        "Streaming Replication"
+      ],
+      [
+        "WAL",
+        "SUPPORTS",
+        "Point-in-Time Recovery"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "database_recovery"
+    }
+  },
+  {
+    "id": "SD-00017",
+    "source": "Microservices Database Architecture",
+    "text": "The database-per-service pattern is a microservices architecture approach in which each service owns and manages its own database or data store. Other services cannot directly access its internal database tables and instead communicate through APIs or asynchronous events. This reduces tight coupling between services and allows individual teams to select storage technologies based on their requirements. For example, an order service may use PostgreSQL for transactional records, while an analytics service may use a document database or analytical warehouse. Cross-service transactions become more complex and may require patterns such as the Saga pattern.",
+    "triples": [
+      [
+        "Database-per-Service",
+        "IS_A",
+        "Microservices Design Pattern"
+      ],
+      [
+        "Order Service",
+        "CAN_USE",
+        "PostgreSQL"
+      ],
+      [
+        "Analytics Service",
+        "CAN_USE",
+        "Document Database"
+      ],
+      [
+        "Microservice",
+        "OWNS",
+        "Independent Data Store"
+      ],
+      [
+        "Microservices",
+        "COMMUNICATE_THROUGH",
+        "APIs and Events"
+      ],
+      [
+        "Saga Pattern",
+        "HANDLES",
+        "Distributed Transactions"
+      ]
+    ],
+    "metadata": {
+      "type": "system_design",
+      "category": "microservices_database"
+    }
+  },
+  {
+    "id": "SD-00018",
+    "source": "Database Deadlock Management",
+    "text": "A database deadlock occurs when two or more concurrent transactions wait indefinitely for resources held by one another. For example, transaction A may lock a customer record and wait for an order record, while transaction B holds the order record and waits for the customer record. PostgreSQL detects deadlocks and aborts one of the transactions to break the cycle. Developers can reduce deadlock frequency by accessing database resources in a consistent order, keeping transactions short, and implementing retry mechanisms for transactions that are aborted.",
+    "triples": [
+      [
+        "Database Deadlock",
+        "INVOLVES",
+        "Concurrent Transactions"
+      ],
+      [
+        "Transaction A",
+        "WAITS_FOR",
+        "Resource Held by Transaction B"
+      ],
+      [
+        "Transaction B",
+        "WAITS_FOR",
+        "Resource Held by Transaction A"
+      ],
+      [
+        "PostgreSQL",
+        "DETECTS",
+        "Database Deadlocks"
+      ],
+      [
+        "PostgreSQL",
+        "RESOLVES_DEADLOCKS_BY",
+        "Aborting a Transaction"
+      ]
+    ],
+    "metadata": {
+      "type": "database_architecture",
+      "category": "concurrency_control"
+    }
+  },
+  {
+    "id": "SD-00019",
+    "source": "Rate Limiting Architecture",
+    "text": "Rate limiting controls the number of requests a client can send to an application within a specified time interval. It protects backend services and databases from excessive traffic, accidental request bursts, and abusive usage patterns. Common algorithms include token bucket, leaky bucket, fixed window, and sliding window counters. In distributed environments, Redis can store shared rate-limit counters so that multiple application instances enforce consistent limits. A rate limiter can return an HTTP 429 response when a client exceeds the configured request threshold.",
+    "triples": [
+      [
+        "Rate Limiting",
+        "CONTROLS",
+        "Request Frequency"
+      ],
+      [
+        "Rate Limiter",
+        "PROTECTS",
+        "Backend Services"
+      ],
+      [
+        "Token Bucket",
+        "IS_A",
+        "Rate Limiting Algorithm"
+      ],
+      [
+        "Sliding Window",
+        "IS_A",
+        "Rate Limiting Algorithm"
+      ],
+      [
+        "Redis",
+        "STORES",
+        "Distributed Rate Limit Counters"
+      ],
+      [
+        "HTTP 429",
+        "INDICATES",
+        "Too Many Requests"
+      ]
+    ],
+    "metadata": {
+      "type": "system_design",
+      "category": "traffic_management"
+    }
+  },
+  {
+    "id": "SD-00020",
+    "source": "High Availability System Architecture",
+    "text": "High availability is the ability of a system to remain operational and accessible despite individual component failures. A highly available backend architecture avoids relying on a single application server, database node, or network component. Common techniques include deploying multiple application instances across availability zones, maintaining replicated databases, implementing health checks, and configuring automated failover. Load balancers distribute requests across healthy instances, while monitoring systems detect service degradation. High availability must be considered alongside consistency, recovery objectives, operational complexity, and infrastructure cost.",
+    "triples": [
+      [
+        "High Availability",
+        "REDUCES",
+        "Service Downtime"
+      ],
+      [
+        "High Availability",
+        "REQUIRES",
+        "Redundant Infrastructure"
+      ],
+      [
+        "Load Balancer",
+        "DISTRIBUTES_TRAFFIC_TO",
+        "Healthy Instances"
+      ],
+      [
+        "Database Replication",
+        "SUPPORTS",
+        "High Availability"
+      ],
+      [
+        "Health Checks",
+        "DETECT",
+        "Unhealthy Instances"
+      ],
+      [
+        "Availability Zones",
+        "PROVIDE",
+        "Infrastructure Redundancy"
+      ]
+    ],
+    "metadata": {
+      "type": "system_design",
+      "category": "high_availability"
+    }
+  }
+]

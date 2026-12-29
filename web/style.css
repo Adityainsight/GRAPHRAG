@@ -1,0 +1,81 @@
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --line:#d8dce3;
+  --dim:#4d5560;
+  --mint:#4f46c8;
+  --ink:#111318;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "JetBrainsMono Nerd Font","JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
+header{padding:15px max(4%,calc((100vw - 1500px)/2));display:flex;gap:22px;align-items:center;border-bottom:1px solid var(--line);background:#ffffff;color:var(--ink)}
+.brand{font-size:20px;font-weight:800;white-space:nowrap}
+.mark{display:inline-block;width:38px;height:38px;object-fit:contain;vertical-align:middle;margin-right:8px;border-radius:0}
+.product,header a,#stats,.mapfoot,.panelhead span{color:var(--dim);font-size:13px}
+header a{margin-left:auto;text-decoration:none;color:var(--ink)}
+#status{font-size:12px;color:#111318;border:1px solid #bfc4cc;border-radius:0;padding:4px 12px;background:#ffffff}
+main{max-width:1580px;margin:auto;padding:24px 4% 55px;background:#ffffff}
+.heading,.panelhead,.mapfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.heading{justify-content:flex-end;min-height:0;margin:0 0 10px}
+.heading:empty{display:none}
+small,form label{font-size:11px;font-weight:800;letter-spacing:.12em;color:#111318}
+h1{display:none}
+form,.panel{border:1px solid var(--line);border-radius:0;background:var(--panel)}
+form{padding:13px 17px 16px;margin-bottom:16px}
+form label{text-transform:uppercase}
+.controls{display:flex;gap:9px;margin-top:6px}
+button,select,input{font:inherit}
+button,select{cursor:pointer}
+button,select,input{background:#ffffff;color:var(--ink);border:1px solid #bfc4cc;border-radius:0;padding:8px 12px}
+input{flex:1;min-width:0;background:#ffffff}
+#submit{background:#111318;color:#ffffff;border-color:#111318;font-weight:800}
+button:disabled{opacity:.5;cursor:wait}
+.workspace{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(255px,1fr);gap:14px}
+.panelhead,.mapfoot{padding:13px 18px;background:#ffffff}
+.panelhead{border-bottom:1px solid var(--line)}
+h2{font-size:16px;margin:0}
+h3{margin:0 0 10px;font-size:20px}
+p{margin:.6em 0}
+.mapcanvas{position:relative;background:#ffffff}
+#network{width:100%;height:clamp(380px,38vw,540px);display:block;cursor:grab;touch-action:none;background:#ffffff}
+#network.dragging{cursor:grabbing}
+.zoomcontrols{position:absolute;right:14px;top:14px;display:flex;gap:6px}
+.zoomcontrols button{width:38px;height:34px;padding:0;display:grid;place-items:center;box-shadow:none;border:1px solid #bfc4cc}
+.zoomcontrols #zoom-fit{width:auto;padding:0 9px}
+.mapfoot{border-top:1px solid var(--line);font-size:12px;background:#ffffff}
+.mapfoot b{color:#111318}
+.mapfoot i{color:#5f69cf}
+.mapfoot button{background:#ffffff;border:none;color:var(--dim);font-size:12px;padding:2px}
+.inside{padding:18px;max-height:490px;overflow:auto;background:#ffffff}
+.eyebrow{font:11px "JetBrainsMono Nerd Font","JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#111318;margin-bottom:8px}
+.card{border-top:1px solid var(--line);padding:12px 0;color:#30343b;font-size:14px}
+.card strong{color:var(--ink)}
+.muted{color:var(--dim)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.detail-grid span{background:#ffffff;border:1px solid var(--line);border-radius:0;padding:7px 9px;font-size:12px}
+.detail-grid strong{display:block;color:#111318;font-size:11px;text-transform:uppercase}
+.neighbor-list,.links{display:flex;flex-wrap:wrap;gap:5px}
+.neighbor-list button,.links button{font-size:12px;padding:3px 7px}
+.worklog{margin-top:14px;overflow:hidden;background:#ffffff}
+nav{display:flex;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);overflow:auto;background:#ffffff}
+nav button{white-space:nowrap;background:#ffffff;border:none;border-radius:0;border-bottom:2px solid transparent;color:var(--dim);padding:14px 4px}
+nav button.active{border-color:#111318;color:#111318}
+#timeline{padding:12px 18px 18px;background:#ffffff}
+.step{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0}
+summary span{float:right;color:var(--dim);font:12px "JetBrainsMono Nerd Font","JetBrains Mono",monospace;margin-top:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f8;padding:12px;border-radius:0;max-height:320px;overflow:auto;color:#30343b;font-size:12px;border:1px solid var(--line)}
+.node{cursor:pointer}
+.node text{font:700 10px "JetBrainsMono Nerd Font","JetBrains Mono",monospace;fill:#111318;paint-order:stroke;stroke:#ffffff;stroke-width:2.2px}
+.node-label{pointer-events:none}
+.node:focus circle{stroke:#111318;stroke-width:4}
+.answer{white-space:pre-wrap}
+.bars{width:100%;height:55px;background:#f5f6f8}
+.source{color:#111318;font-size:12px}
+#notice:not(:empty){color:#8a2e1d;padding:10px;background:#ffffff}
+button:focus-visible,summary:focus-visible{outline:2px solid #111318}
+@media(max-width:800px){
+  main{padding:16px}.workspace{grid-template-columns:1fr}.controls{flex-wrap:wrap}.controls input{flex-basis:100%}.product{display:none}.inside{max-height:320px}.heading{align-items:flex-start}header{gap:10px}.mapfoot{padding:10px}.panelhead{padding:12px}
+  #network{height:auto;min-height:235px}
+}

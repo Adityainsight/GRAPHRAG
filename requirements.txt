@@ -1,0 +1,8 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+neo4j==5.28.1
+pymilvus==2.5.10
+sentence-transformers==3.4.1
+transformers==4.49.0
+rank-bm25==0.2.2
+openai==1.75.0

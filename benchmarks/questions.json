@@ -1,0 +1,103 @@
+
+[
+  {
+    "question": "What type of database is PostgreSQL, and what transaction guarantees does it provide?",
+    "reference": "PostgreSQL is a relational database management system that supports ACID transactions to maintain data consistency and reliability.",
+    "gold": ["SD-00001", "SD-00015"]
+  },
+  {
+    "question": "How does Redis improve the performance of an application that uses PostgreSQL?",
+    "reference": "Redis acts as an in-memory caching layer that stores frequently accessed data, reducing repeated queries to PostgreSQL and improving application response times.",
+    "gold": ["SD-00001", "SD-00002"]
+  },
+  {
+    "question": "How does the cache-aside pattern work with Redis when requested data is not available in the cache?",
+    "reference": "The application first checks Redis for the requested data. If the data is unavailable, it retrieves the information from the primary database and stores the result in Redis for subsequent requests.",
+    "gold": ["SD-00002"]
+  },
+  {
+    "question": "What is database sharding, and how does a shard key help distribute application data?",
+    "reference": "Database sharding horizontally divides a large database into smaller independent databases. A shard key, such as user_id or customer_id, determines how data is distributed across these shards.",
+    "gold": ["SD-00003"]
+  },
+  {
+    "question": "How does database replication distribute read and write operations in a primary-replica architecture?",
+    "reference": "The primary database handles write operations and replicates changes to read replicas. The replicas serve read queries, reducing the workload on the primary database.",
+    "gold": ["SD-00004"]
+  },
+  {
+    "question": "How does PgBouncer help PostgreSQL handle requests from multiple backend application instances?",
+    "reference": "PgBouncer provides PostgreSQL connection pooling by maintaining reusable database connections. Backend services borrow connections from the pool instead of repeatedly establishing new connections.",
+    "gold": ["SD-00005"]
+  },
+  {
+    "question": "Which PostgreSQL index types are mentioned in the dataset, and how do B-tree indexes improve query performance?",
+    "reference": "PostgreSQL supports B-tree, Hash, GIN, and GiST indexes. B-tree indexes accelerate equality and range-based searches by helping the database locate records without scanning every row.",
+    "gold": ["SD-00006"]
+  },
+  {
+    "question": "How can PostgreSQL improve query performance when working with very large timestamp-based tables?",
+    "reference": "PostgreSQL can use range partitioning to organize records according to timestamps. Partition pruning then eliminates irrelevant partitions during query execution, reducing the amount of data scanned.",
+    "gold": ["SD-00007"]
+  },
+  {
+    "question": "How does MongoDB provide both flexible data storage and redundancy in a distributed deployment?",
+    "reference": "MongoDB stores flexible BSON documents in collections without requiring a fixed schema. Its replica sets provide redundancy and automatic failover, while sharding distributes collections across multiple database nodes.",
+    "gold": ["SD-00008"]
+  },
+  {
+    "question": "How does a load balancer maintain application availability when one backend instance becomes unhealthy?",
+    "reference": "A load balancer uses health checks to detect unavailable instances and prevents new requests from being routed to unhealthy servers. It distributes incoming requests across healthy backend instances.",
+    "gold": ["SD-00009", "SD-00020"]
+  },
+  {
+    "question": "How does Amazon SQS help microservices communicate without waiting for downstream operations to finish?",
+    "reference": "Amazon SQS provides managed message queues that enable asynchronous communication. Producer services publish messages to the queue, while consumer services process them independently, decoupling microservices.",
+    "gold": ["SD-00010"]
+  },
+  {
+    "question": "Which responsibilities can an API Gateway handle before routing requests to backend microservices?",
+    "reference": "An API Gateway can handle authentication, authorization, request validation, rate limiting, logging, and response transformation before routing requests to the appropriate backend services.",
+    "gold": ["SD-00011"]
+  },
+  {
+    "question": "How does CloudFront reduce latency when delivering static content stored in Amazon S3?",
+    "reference": "CloudFront is an AWS Content Delivery Network that integrates with Amazon S3 and serves cached static content from geographically distributed edge servers closer to end users, reducing network latency.",
+    "gold": ["SD-00012"]
+  },
+  {
+    "question": "What is the difference between strong consistency and eventual consistency in distributed databases?",
+    "reference": "Strong consistency ensures that reads reflect the latest successfully completed write. Eventual consistency allows temporary differences between replicas but guarantees that they converge when updates stop and replication succeeds.",
+    "gold": ["SD-00013"]
+  },
+  {
+    "question": "How can a PostgreSQL standby database support failover, and which recovery objectives determine acceptable data loss and downtime?",
+    "reference": "A standby database can be promoted to primary when the existing primary fails. Recovery Point Objective defines acceptable data loss, while Recovery Time Objective defines the acceptable recovery duration.",
+    "gold": ["SD-00014"]
+  },
+  {
+    "question": "What are the four properties of ACID transactions, and how does PostgreSQL support transaction durability?",
+    "reference": "ACID consists of Atomicity, Consistency, Isolation, and Durability. PostgreSQL uses transaction management mechanisms and write-ahead logging to support reliable transaction processing and durability.",
+    "gold": ["SD-00015", "SD-00016"]
+  },
+  {
+    "question": "How does Write-Ahead Logging support PostgreSQL crash recovery and replication?",
+    "reference": "Write-Ahead Logging records database changes before modified data pages are written to storage. PostgreSQL uses WAL for crash recovery, streaming replication, and point-in-time recovery.",
+    "gold": ["SD-00016"]
+  },
+  {
+    "question": "In a database-per-service microservices architecture, how can an order service and an analytics service use different databases?",
+    "reference": "In the database-per-service pattern, each microservice owns an independent data store. An order service can use PostgreSQL for transactional records, while an analytics service can use a document database.",
+    "gold": ["SD-00017"]
+  },
+  {
+    "question": "What causes a database deadlock, and how does PostgreSQL resolve it?",
+    "reference": "A deadlock occurs when concurrent transactions wait for resources held by one another. PostgreSQL detects the deadlock and aborts one of the transactions to break the cycle.",
+    "gold": ["SD-00018"]
+  },
+  {
+    "question": "How can Redis help enforce distributed rate limits across multiple application instances?",
+    "reference": "Redis stores shared rate-limit counters that allow multiple application instances to enforce consistent request limits. Rate-limiting algorithms such as token bucket and sliding window can be used to control request frequency.",
+    "gold": ["SD-00002", "SD-00019"]
+  }
+]

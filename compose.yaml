@@ -1,0 +1,32 @@
+name: graphrag
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Copy .env.example to .env}
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+    volumes: [graph:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#*/}\" 'RETURN 1'"]
+      interval: 10s
+      timeout: 8s
+      retries: 30
+  api:
+    build: .
+    env_file: .env
+    volumes: ["./data:/app/data:ro", "models:/root/.cache/huggingface", "./reports:/app/reports:ro"]
+    depends_on:
+      neo4j: {condition: service_healthy}
+    ports: ["127.0.0.1:8000:8000"]
+  evaluation:
+    profiles: [eval]
+    build: {context: ., target: evaluation}
+    env_file: .env
+    volumes: ["./reports:/app/reports"]
+    depends_on: [api]
+    command: ["python", "evaluate_run.py"]
+volumes:
+  graph: {}
+  models: {}
